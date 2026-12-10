@@ -1,1 +1,21 @@
-<h1>I have lost hope, lol</h1>
+<div class="card" style="max-width: 36rem;"> 
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h2 class="h2 mb-0"><%= @task.title %></h2>
+    <% if @task.completed %>
+        <span class="badge text-bg-warning">Complete</span>
+    <% else %>
+        <span class="badge text-bg-warning">Incomplete</span>
+    <% end %>
+  </div>
+  <div class="card-body">
+    <h2 class="h5 text-body-secondary">Description</h2>
+    <p class="card-text"><%= @task.desc %></p>
+  </div>
+  <div class="card-footer d-flex justify-content-between align-items-center">
+    <%= link_to "Back to Tasks", tasks_index_path() %>
+    <small class="text-body-secondary text-end">
+      Created: <%= @task.created_at %><br>
+      Updated: <%= @task.updated_at %>
+    </small>
+  </div>
+</div>
